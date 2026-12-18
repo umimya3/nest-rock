@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Nauru Guide | NEST ROCK</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700;900&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+    <header class="glass-header">
+        <div class="logo">
+            <a href="index.html">
+                <img src="assets/hero_cover.jpg" alt="Nest Rock Logo"
+                    style="height: 40px; vertical-align: middle; margin-right: 10px;">
+                <span style="font-weight: 900; letter-spacing: 1px;">NEST ROCK</span>
+            </a>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="chronicle.html">Chronicle</a></li>
+                <li><a href="guide.html" class="active-link">Interactive Map</a></li>
+                <li><a href="flyingnaurukun.html">Mini Game</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Mini Hero -->
+    <section class="hero-section mini-hero">
+        <div class="hero-bg" style="background-image: url('assets/real_usage.jpg'); filter: brightness(0.6);"></div>
+        <div class="hero-content">
+            <span class="chapter-tag">VIRTUAL EXPERIENCE</span>
+            <h1>INTERACTIVE GUIDE</h1>
+            <p class="lead-text">ナウルくんと一緒に巡る、かつての栄華と今のナウル。</p>
+        </div>
+    </section>
+
+    <!-- Slender Top Player -->
+    <div class="m5-player-bar">
+        <div class="m5-bar-controls">
+            <button id="prev-btn" class="m5-btn-small"><i class="fa-solid fa-backward-step"></i></button>
+            <button id="play-btn" class="m5-btn-small play"><i class="fa-solid fa-play"></i></button>
+            <button id="next-btn" class="m5-btn-small"><i class="fa-solid fa-forward-step"></i></button>
+        </div>
+        <div class="m5-bar-screen">
+            <div class="m5-bar-info">
+                <h3 id="current-title">Select a Spot on Map</h3>
+                <p id="current-status">READY</p>
+            </div>
+            <div style="font-size: 1.2rem; color: #555;"><i class="fa-solid fa-music"></i></div>
+            <div id="progress-container"
+                style="position: absolute; bottom: 0; left: 0; width: 100%; height: 4px; background: transparent;">
+                <div id="progress-bar"
+                    style="height: 100%; width: 0%; background: var(--color-accent); transition: width 0.1s;"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="container main-content">
+
+        <div class="grid-guide-layout">
+
+            <!-- Left: Clean Map Interface -->
+            <div class="glass-card map-card-container"
+                style="padding: 10px; border-radius: 12px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.1);">
+                <div class="map-container" id="interactive-map">
+                    <img src="assets/Nauru2021OSM.jpg" alt="Nauru Map" class="map-image">
+
+                    <!-- CORRECTED MARKERS (Moved inland) -->
+
+                    <div class="map-marker" data-id="11" style="top: 15%; left: 42%;" title="ビーチ・スウィングス (North)">
+                        <div class="pulse-ring"></div>
+                    </div>
+                    <!-- Bunker: Northeast Inland -->
+                    <div class="map-marker" data-id="07" style="top: 28%; left: 86%;" title="旧日本軍トーチカ (Northeast)">
+                        <div class="pulse-ring"></div>
+                    </div>
+                    <div class="map-marker" data-id="10" style="top: 45%; left: 50%;" title="NRC (Inland East)">
+                        <div class="pulse-ring"></div>
+                    </div>
+                    <!-- Cave: User specified Top 55, Left 70 -->
+                    <div class="map-marker" data-id="08" style="top: 55%; left: 70%;" title="アニバレ洞窟 (East Inland)">
+                        <div class="pulse-ring"></div>
+                    </div>
+                    <!-- Fish Market: User specified Top 60, Left 75 -->
+                    <div class="map-marker" data-id="04" style="top: 60%; left: 75%;" title="魚市場 (East Coast)">
+                        <div class="pulse-ring"></div>
+                    </div>
+                    <!-- Anibare Bay: Coast but slightly inland for marker -->
+                    <div class="map-marker" data-id="05" style="top: 65%; left: 92%;" title="アニバレ湾 (Southeast Coast)">
+                        <div class="pulse-ring"></div>
+                    </div>
+                    <!-- TEMPORARILY HIDDEN RPC
+                    <div class="map-marker" data-id="00" style="top: 65%; left: 50%;" title="ナウル収容センター (Meneng)">
+                        <div class="pulse-ring"></div>
+                    </div>
+                    -->
+                    <div class="map-marker" data-id="06" style="top: 86%; left: 35%;" title="ナウル国際空港 (Runway/South)">
+                        <div class="pulse-ring"></div>
+                    </div>
+                    <!-- Yaren: Inland from southwest coast -->
+                    <div class="map-marker" data-id="03" style="top: 84%; left: 24%;"
+                        title="ヤレン (Parliament/Southwest)">
+                        <div class="pulse-ring"></div>
+                    </div>
+                    <div class="map-marker" data-id="02" style="top: 62%; left: 35%;" title="ブアタラグーン (Central)">
+                        <div class="pulse-ring"></div>
+                    </div>
+                    <!-- Command Ridge: West Inland -->
+                    <div class="map-marker" data-id="01" style="top: 52%; left: 25%;" title="コマンドリッジ (West Inland)">
+                        <div class="pulse-ring"></div>
+                    </div>
+                    <!-- Port: Inland from West Coast -->
+                    <div class="map-marker" data-id="09" style="top: 55%; left: 12%;" title="ナウル港湾局 (West Coast)">
+                        <div class="pulse-ring"></div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Right: Location Detail Panel -->
+            <div class="side-panel">
+                <!-- Location Detail Card -->
+                <div class="glass-card location-detail-card">
+                    <div class="location-photo-container">
+                        <img id="location-photo" src="assets/Nauru2021OSM.jpg" alt="Select a location"
+                            class="location-photo">
+                    </div>
+                    <div class="location-info">
+                        <h3 id="location-title" class="location-title">地点を選択してください</h3>
+                        <div class="article-section">
+                            <h4><i class="fa-solid fa-book-open"></i> 読み物</h4>
+                            <p id="location-description" class="article-text">
+                                マップ上のマーカーをクリックすると、その場所の詳細情報、写真、そしてナウルくんの音声解説が表示されます。
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Nauru-kun's Voice Commentary -->
+                <div id="transcription-container" class="glass-card voice-box"
+                    style="margin-top: 1rem; padding: 1rem; display: none;">
+                    <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 0.5rem;">
+                        <img src="assets/character_stand.png" alt="Nauru-kun"
+                            style="width: 40px; height: 40px; border-radius: 50%;">
+                        <strong style="color: var(--color-primary);"><i class="fa-solid fa-microphone"></i>
+                            ナウルくんの説明</strong>
+                    </div>
+                    <p id="transcription-text" style="line-height: 1.6; font-size: 0.9rem;"></p>
+                </div>
+
+                <!-- Compact Playlist -->
+                <div class="glass-card playlist-card compact" style="margin-top: 1rem;">
+                    <h4 style="font-size: 0.9rem; margin-bottom: 0.5rem;"><i class="fa-solid fa-list-ul"></i> Voice
+                        Spots</h4>
+                    <div class="playlist" id="playlist">
+                        <!-- Items injected by JS -->
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- OpenStreetMap Section -->
+        <div class="glass-card"
+            style="margin-top: 2rem; padding: 10px; border-radius: 12px; overflow: hidden; margin-bottom: 2rem;">
+            <h4 style="margin-bottom: 10px; margin-left: 5px;"><i class="fa-solid fa-map-location-dot"></i> Real Map
+                Data</h4>
+            <iframe
+                src="https://www.openstreetmap.org/export/embed.html?bbox=166.88%2C-0.56%2C166.96%2C-0.49&amp;layer=mapnik"
+                width="100%" height="400" style="border:0;" loading="lazy">
+            </iframe>
+            <p style="font-size: 0.75rem; color: #888; margin: 6px 5px 2px;">© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors</p>
+        </div>
+
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">NEST ROCK PROJECT</div>
+            <p>&copy; 2026 太勉強会（非公式ファンメイド）／地図画像: © OpenStreetMap contributors (CC BY-SA)</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

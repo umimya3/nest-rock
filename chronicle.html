@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Chronicle of Nauru-kun | Nest Rock Project</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700;900&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+    <header class="glass-header">
+        <div class="logo">
+            <a href="index.html">
+                <img src="assets/hero_cover.jpg" alt="Nest Rock Logo"
+                    style="height: 40px; vertical-align: middle; margin-right: 10px; border-radius: 50%;">
+                <span style="font-weight: 900; letter-spacing: 1px;">NEST ROCK</span>
+            </a>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="chronicle.html" class="active-link">Chronicle</a></li>
+                <li><a href="guide.html">Interactive Map</a></li>
+                <li><a href="flyingnaurukun.html">Mini Game</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- PROLOGUE -->
+    <section id="prologue" class="hero-section" style="height: 60vh;">
+        <div class="hero-bg" style="background-image: url('assets/hero_cover.jpg'); filter: brightness(0.6);"></div>
+        <div class="hero-content">
+            <span class="chapter-tag">生成AIなんでも展示会 2026</span>
+            <h1>NEST ROCK<br>CHRONICLE</h1>
+            <p class="lead-text">
+                2025年大阪・関西万博で見た「しゃべるマスコット」の正体を推理し、<br>
+                生成AIとM5Stackで自作してしまった開発記録。
+            </p>
+        </div>
+    </section>
+
+    <div class="container main-content">
+
+        <!-- 1. MOTIVATION -->
+        <section class="chapter" id="motivation">
+            <div class="chapter-header">
+                <span class="chapter-number">01</span>
+                <h2>INSPIRATION</h2>
+                <p class="chapter-subtitle">万博の「あのしゃべるヤツ」を自分の手で作る</p>
+            </div>
+            <div class="text-block">
+                <p>
+                    皆さん、2025年の大阪・関西万博には行かれましたか？<br>
+                    関係者を含め<b>延べ約2,900万人</b>が来場し、1970年万博（EXPO'70）伝説のソ連館（約2,800万人）の動員数をも上回る歴史的なイベントでした。
+                </p>
+                <p style="margin-top: 1rem;">
+                    会場のさまざまなパビリオンを巡るなかで、特に印象に残ったのが<b>「ナウル共和国パビリオン」</b>、<b>「ドイツパビリオン」</b>、そして<b>「TECH WORLDパビリオン（台湾）」</b>の3つ。
+                    なかでも記憶に強烈に残っているのが、ドイツ館の体験です。
+                </p>
+
+                <h3 style="margin-top: 2rem;">「マスコットを展示に当てると、長々と喋りだすアレ」</h3>
+                <p>
+                    覚えていらっしゃる方も多いのではないでしょうか。そう、<b>これです！！！</b>
+                </p>
+                <div style="text-align: center; margin: 1.5rem 0;">
+                    <img src="assets/device_hand.png" alt="ナウルくんを手に持った様子"
+                        style="max-width: 400px; width: 100%; border-radius: 8px; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+                </div>
+                <p style="margin-top: 1.5rem;">
+                    ……え？ 「それ、ドイツ館のサーキュラーちゃんじゃないよね？？」
+                </p>
+                <div style="text-align: center; margin: 1rem 0;">
+                    <img src="assets/circular.jpg" alt="ドイツ館のサーキュラーちゃん"
+                        style="max-width: 300px; width: 100%; border-radius: 8px; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+                    <p style="font-size: 0.75rem; color: #888; margin-top: 0.4rem;">本家サーキュラー（ドイツパビリオン）／写真: 伊勢志摩ライナー, <a href="https://commons.wikimedia.org/wiki/File:Circular_device.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>, CC BY 4.0</p>
+                </div>
+                <p style="margin-top: 1rem;">
+                    という茶番はさておき、今回やりたかったことを3行でまとめるとこうなります。
+                </p>
+                <ul class="spec-list" style="margin: 1.5rem 0;">
+                    <li><strong>体験のベース：</strong>ドイツ館の「マスコットをかざすと喋る展示」の仕組みを再現する</li>
+                    <li><strong>キャラクター：</strong>SNS（X）で圧倒的な人気を誇る「ナウル共和国」モチーフにする</li>
+                    <li><strong>大人の事情：</strong>もし怒られたときの場合に、架空の島国<b>「NEST ROCK（巣の島）」</b>だよという逃げ道を用意する</li>
+                </ul>
+                <p>
+                    万博で受けた「文化・体験・技術」の衝撃を、個人メイカーとして一つのガジェットに昇華する——。それがこのプロジェクトの原点です。
+                </p>
+            </div>
+        </section>
+
+        <hr class="divider">
+
+        <!-- DEMO VIDEO -->
+        <section class="chapter" id="demo" style="margin-bottom: 4rem;">
+            <div class="center-text mb-2">
+                <span class="chapter-tag" style="margin-bottom: 1rem;">ACTUAL DEMO</span>
+                <h2>まずは動く様子をご覧ください</h2>
+                <p>自作した「ナウルくん」を地図にタッチすると、その地点の解説を喋り出します。</p>
+            </div>
+            <div class="video-wrapper">
+                <video controls poster="assets/landing_cover.jpg">
+                    <source src="demo_movie.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+            </div>
+        </section>
+
+        <hr class="divider">
+
+        <!-- 2. CONCEPT / INFERENCE -->
+        <section class="chapter" id="concept">
+            <div class="chapter-header">
+                <span class="chapter-number">02</span>
+                <h2>REVERSE ENGINEERING</h2>
+                <p class="chapter-subtitle">魔法のような展示の仕組みを推理する</p>
+            </div>
+            <div class="grid-2col align-center">
+                <div class="text-block">
+                    <h3>「これ、どうやって動いてるんだ…？」</h3>
+                    <p>
+                        展示の特定の位置にマスコットを近づけると、その場所の音声案内が始まる。<br>
+                        あの体験を見た瞬間、エンジニア魂に火がつきました。中身を分解するわけにはいかないので、挙動から仕組みを推理します。
+                    </p>
+                    <p style="margin-top: 1rem;">
+                        <strong>仮説モデル：</strong><br>
+                        おそらくマスコット内部には<b>「RFIDリーダー」</b>が仕込まれており、展示パネルやマップ側の各所には<b>「RFIDタグ（ICタグ）」</b>が埋め込まれているはず。
+                        両者を近づけてタグの固有IDを読み取り、対応する音声データを再生しているに違いありません。
+                    </p>
+                    <p style="margin-top: 1rem;">
+                        日本の交通系ICカード（Suica / ICOCA）や電子マネーと同じ非接触ICの技術です。つまり、原理さえ合っていれば個人でも再現できるはず。
+                        さっそく部品を揃えて検証することにしました。
+                    </p>
+                </div>
+                <div class="image-block">
+                    <img src="assets/connection_diagram.jpg" alt="Concept Diagram" class="pro-image zoom-hover">
+                    <span class="caption">仮説モデル：RFIDによるインタラクション図</span>
+                </div>
+            </div>
+        </section>
+
+        <hr class="divider">
+
+        <!-- 3. SOFTWARE -->
+        <section class="chapter" id="software">
+            <div class="chapter-header">
+                <span class="chapter-number">03</span>
+                <h2>HARDWARE &amp; SOFTWARE</h2>
+                <p class="chapter-subtitle">M5Stack Core2 と生成AIによる「ほぼノーコード」実装</p>
+            </div>
+
+            <div class="grid-2col align-center" style="margin-bottom: 2rem;">
+                <div class="image-block">
+                    <img src="assets/flowchart_logic.png" alt="Logic Flowchart" class="pro-image zoom-hover">
+                    <span class="caption">Software Logic Flowchart</span>
+                </div>
+                <div class="image-block">
+                    <img src="assets/internal_structure.jpg" alt="M5Stack Internal Layout" class="pro-image zoom-hover">
+                    <span class="caption">M5Stack Internal Structure</span>
+                </div>
+            </div>
+
+            <div class="text-block">
+                <h3>選定したデバイスと基本ロジック</h3>
+                <p>
+                    「RFIDの読み取り」と「MP3音声の再生」を同時にこなすマイコンとして選んだのが、画面・スピーカー・バッテリーが一体化した<b>「M5Stack Core2」</b>です。
+                    公式の<b>RFID2ユニット（U031-B / WS1850S）</b>をPort Aに繋ぐだけで使えるため、<b>面倒なハンダ付けが一切不要</b>だったのが最高にラクでした。
+                </p>
+                <ul class="spec-list" style="margin: 1.5rem 0;">
+                    <li><strong>Read：</strong>RFIDタグのUID（固有ID）を読み取る</li>
+                    <li><strong>Search：</strong>内部の対応表（CSV / 配列）と照合する</li>
+                    <li><strong>Play：</strong>該当するMP3ファイルをSDカードから再生する</li>
+                </ul>
+                <p>
+                    単純な流れですが、読み取りミスやファイル欠損で止まらないよう例外処理をしっかり組み込んだおかげで、
+                    展示会で子どもたちがどれだけ連打しても<b>一度もフリーズしない安定性</b>を実現できました。
+                </p>
+
+                <h3 style="margin-top: 2.5rem;">複数LLMを渡り歩く「ほぼノーコード」開発</h3>
+                <p>
+                    制御プログラムはArduino IDE（C++）で書いていますが、コードの中身はGeminiやChatGPTに書かせており、自分自身で書いたのは変数定義くらい。ほぼ<b>AI丸投げのノーコード開発</b>です。
+                    エラーで詰まったら、Claudeの出力をChatGPTに投げ、さらにGeminiに相談する…という「複数LLMの総力戦」でなんとか形にしました。
+                </p>
+
+                <div class="tech-card bg-light" style="margin-top: 2rem; padding: 1.5rem 2rem;">
+                    <h4 style="color: var(--color-primary); margin-bottom: 0.5rem;">
+                        <i class="fa-solid fa-triangle-exclamation" style="color: var(--color-accent);"></i> 開発こぼれ話：初期不良だと思ったら…
+                    </h4>
+                    <p style="margin: 0; font-size: 0.95rem;">
+                        動作確認で最初に手持ちの交通系ICカードをかざしたのですが、何度やってもウンともスンとも言わない。「買って早々に壊したか!?」と本気で萎えました。
+                        が、調べてみるとRFID2ユニットと交通系ICカード（FeliCa）は<b>通信規格が別モノ（未対応）</b>なだけでした。Amazonで対応規格のタグを買い直して無事解決しました（笑）。
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <hr class="divider">
+
+        <!-- 4. CONTENT (TEXT & AUDIO) -->
+        <section class="chapter" id="content">
+            <div class="chapter-header">
+                <span class="chapter-number">04</span>
+                <h2>CONTENT CREATION</h2>
+                <p class="chapter-subtitle">かわいい見た目、中身は「おしゃべりなおじいちゃん」</p>
+            </div>
+            <div class="tech-card bg-light">
+                <div class="grid-2col align-center">
+                    <div class="text-block">
+                        <h3>キャラクターと音声のギャップ戦略</h3>
+                        <p>
+                            最初は元ネタのサーキュラーちゃんに寄せ、かわいらしいアニメ声（イメージとしては声優の南央美さん風）にしようと考えていました。
+                            しかし、実際に合わせてみると「なんかナウルっぽくない…」。
+                        </p>
+                        <p style="margin-top: 1rem;">
+                            そこで思い出したのが、<b>国民の人口よりフォロワーが多いナウル共和国公式X（旧Twitter）の絶妙な喋り口調</b>。「中の人もきっとオジサンだろうし（笑）、こっちに寄せよう！」と方針転換しました。
+                        </p>
+                        <p style="margin-top: 1rem;">
+                            結果、<b>「見た目はかわいいのに、声はじじむさい」</b>という愛すべきキャラクターが誕生。
+                            語尾に「〜わい」「〜じゃ」「〜のう」を混ぜた台本をAIで生成し、Google AI Studio（音声：Algieba）で読み上げさせています。
+                        </p>
+                        <ul class="spec-list" style="margin: 1.5rem 0;">
+                            <li><strong>音声数：</strong>全16トラック（各地点の解説＋ナウルの歴史紹介）</li>
+                            <li><strong>再生時間：</strong>1地点あたり約30秒に調整（元ネタが長すぎたため短縮。これでも長め！）</li>
+                            <li><strong>弱点：</strong>低めの渋い声にしたせいで、展示会場がガヤガヤしてくると少し聞き取りにくい諸刃の剣でした</li>
+                        </ul>
+                    </div>
+                    <div class="image-block">
+                        <img src="assets/character_stand.png" alt="Nauru-kun Character" class="pro-image">
+                        <span class="caption">ナウルくん Character Design</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <hr class="divider">
+
+        <!-- 5. HARDWARE (ENCLOSURE) -->
+        <section class="chapter" id="hardware-making">
+            <div class="chapter-header">
+                <span class="chapter-number">05</span>
+                <h2>ENCLOSURE DESIGN</h2>
+                <p class="chapter-subtitle">3Dプリントで「手に馴染むカタチ」をつくる</p>
+            </div>
+            <div class="grid-2col align-center">
+                <div class="text-block">
+                    <h3>Fusion360での緻密な設計（と、少しの強引さ）</h3>
+                    <p>
+                        M5Stackをむき出しのまま使うのではなく、愛着の湧く外装（エンクロージャー）をFusion360でモデリングし、3Dプリンターで出力しました。
+                    </p>
+                    <p style="margin-top: 1rem;">
+                        フィラメントを無駄にしたくなかったので、内蔵パーツのサイズや配線の取り回し、干渉チェックまで画面上で徹底的に作り込みました。
+                        おかげで、<b>ミスなく一発でキレイに出力完了！</b><br>
+                        <span style="font-size: 0.9rem; color: #666;">（※嘘です。配線が通らず、内壁の一部をニッパーでバキバキに切除しています）</span>
+                    </p>
+                    <p style="margin-top: 1rem;">
+                        また、バッテリーの持ちと開発工数を優先し、LEDで光らせるギミックは潔くカット。「触って喋る」というコア体験に絞りました。
+                        （※主要部品は手持ち品からの流用ですが、新規に揃える場合はM5Stack Core2だけで約1万円ほどかかります）
+                    </p>
+                    <p style="margin-top: 1rem;">
+                        完成したナウルくんは子どもの手にもすっぽり収まるサイズ感。展示会で小さい子が「かわいい！」と抱えてくれた瞬間は、苦労がすべて報われました。
+                    </p>
+                </div>
+                <div class="image-block">
+                    <img src="assets/slicer_view.png" alt="3D Model" class="pro-image zoom-hover">
+                    <span class="caption">3D Modeling &amp; Slicing</span>
+                </div>
+            </div>
+            <div class="image-gallery-row mt-4">
+                <img src="assets/internal_structure.jpg" alt="Inside" class="gallery-thumb">
+                <img src="assets/final_product.png" alt="Final" class="gallery-thumb">
+                <img src="assets/device_hand.png" alt="Hand" class="gallery-thumb">
+            </div>
+        </section>
+
+        <hr class="divider">
+
+        <!-- 6. EPILOGUE & CONCLUSION -->
+        <section class="chapter" id="conclusion">
+            <div class="chapter-header">
+                <span class="chapter-number">06</span>
+                <h2>EPILOGUE</h2>
+                <p class="chapter-subtitle">一番大変だった「地図づくり」と、ものづくりの感動</p>
+            </div>
+            <div class="text-block">
+                <h3>実は、ハードより「ナウル調査」が一番キツかった</h3>
+                <p>
+                    このプロジェクトで一番苦労したのは、マイコンでも3Dプリントでもなく<b>「地図とスポット情報の作成」</b>でした。
+                    ナウル共和国は観光情報が圧倒的に少なく、Googleマップにすらピンが立っていない場所ばかり。
+                </p>
+                <p style="margin-top: 1rem;">
+                    AI検索を駆使しつつ、古い文献・Wikipedia・衛星写真・YouTubeの旅行動画を何時間も見比べ、「たぶんここだ！」という位置を執念で特定しました。
+                    その血と汗の結晶が「<a href="guide.html" style="color: var(--color-secondary); font-weight: bold;">Interactive Map</a>」ページです（マーカーの位置、かなり正確なはずです！）。
+                </p>
+
+                <div class="tech-card" style="margin-top: 2.5rem; border-left: 5px solid var(--color-accent);">
+                    <p style="font-size: 1.05rem; font-weight: 700; color: var(--color-primary); margin-bottom: 1rem;">
+                        ただの四角い箱だったM5Stackが、タグに触れた瞬間に「コマンド リッジ。あそこはナウルで一番高い丘じゃ…」と喋り出した時の感動。
+                    </p>
+                    <p>
+                        思わず一人で「おおおお！！！」と声が出ました。ものづくりの楽しさは、こういう小さな瞬間に詰まっているのだと思います。
+                    </p>
+                    <p style="margin-top: 1rem; margin-bottom: 0;">
+                        このプロジェクトは、「万博の感動を、自分の手で再現したい」という好奇心から始まりました。
+                        もしあなたにも心に残った展示や体験があるなら、ぜひ<b>「自分で作ってみる」</b>ことをおすすめします。きっと、見るだけでは味わえない深い楽しさが待っているはずです。
+                    </p>
+                </div>
+
+                <div class="mt-4" style="text-align: center;">
+                    <a href="guide.html" class="btn-primary big-btn">
+                        <i class="fa-solid fa-map-location-dot" style="margin-right: 8px;"></i> インタラクティブマップを体験する
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">NEST ROCK PROJECT</div>
+            <p>&copy; 2026 太勉強会（非公式ファンメイド）／地図画像: © OpenStreetMap contributors (CC BY-SA)</p>
+        </div>
+    </footer>
+
+</body>
+
+</html>

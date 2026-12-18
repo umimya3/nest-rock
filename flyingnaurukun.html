@@ -1,0 +1,1894 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Flying Nauru-kun | 5,000km先の万博を目指せ！</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700;900&family=Zen+Kaku+Gothic+New:wght@400;500;700;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --font-heading: 'Outfit', sans-serif;
+            --font-jp: 'Zen Kaku Gothic New', 'Outfit', sans-serif;
+            --color-primary: #FF6B35;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            padding-top: 20px;
+            overflow-x: hidden;
+            background: linear-gradient(135deg, #1b1443 0%, #5c2751 45%, #e86f52 100%);
+            min-height: 100vh;
+            font-family: var(--font-jp);
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+        }
+
+        header {
+            position: relative;
+            z-index: 10;
+            margin-bottom: 2rem;
+        }
+
+
+        .game-intro { text-align:center; color:white; max-width:800px; margin:90px auto 1.2rem; padding:0 16px; }
+        .game-intro-badge { display:inline-block; background:#f1c40f; color:#0b1b36; font-weight:800; font-size:0.75rem; letter-spacing:0.08em; padding:4px 12px; border-radius:999px; margin-bottom:8px; }
+        .game-intro h1 { font-size:clamp(1.6rem,4vw,2.2rem); font-weight:900; margin:0 0 6px; letter-spacing:0.04em; }
+        .game-intro p { font-size:0.9rem; color:rgba(255,255,255,0.85); margin:0; line-height:1.5; }
+        .game-wrapper {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+            height: 600px;
+            margin: 120px auto 3rem auto;
+            background: #140f2d;
+            border-radius: 20px;
+            box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55), 0 0 0 2px rgba(255, 200, 120, 0.25);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            flex-shrink: 0;
+            z-index: 5;
+        }
+
+        .game-header {
+            padding: 1rem;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.9);
+            z-index: 5;
+        }
+
+        .game-header h1 {
+            font-size: 1.8rem;
+            margin: 0;
+            color: var(--color-primary);
+        }
+
+        #gameCanvas {
+            width: 100%;
+            height: 100%;
+            display: block;
+            cursor: pointer;
+        }
+
+        /* Overlays */
+        .overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(5px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 20;
+            transition: opacity 0.3s ease;
+        }
+
+        .hidden {
+            opacity: 0;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        /* Title Screen */
+        .title-screen {
+            background: transparent;
+            backdrop-filter: none;
+            cursor: pointer;
+        }
+
+        .title-logo {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 0px rgba(0, 0, 0, 0.1);
+        }
+
+        .title-text {
+            font-family: var(--font-heading);
+            font-size: 3rem;
+            color: #333;
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 0px white;
+        }
+
+        .title-sub {
+            font-size: 1.2rem;
+            color: #555;
+            margin-bottom: 2rem;
+        }
+
+        /* Result Screen */
+        .result-screen {
+            background: radial-gradient(circle at center, rgba(20, 12, 42, 0.62) 0%, rgba(10, 6, 24, 0.82) 100%);
+            color: white;
+            backdrop-filter: blur(3px);
+        }
+
+        .result-title {
+            font-family: var(--font-jp);
+            font-size: 2.2rem;
+            margin-bottom: 0.75rem;
+            font-weight: 900;
+            letter-spacing: 0.05em;
+            text-shadow: 0 4px 16px rgba(0, 0, 0, 0.7);
+        }
+
+        .result-score {
+            font-family: var(--font-heading);
+            font-size: 4.2rem;
+            font-weight: 900;
+            color: #FFD700;
+            text-shadow: 0 4px 0 #b85c00, 0 0 28px rgba(255, 215, 0, 0.65);
+            margin-bottom: 0.5rem;
+        }
+
+        .result-message {
+            font-family: var(--font-jp);
+            font-size: 1.35rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            color: #f4f4f8;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+        }
+
+        /* In-Game UI */
+        .hud {
+            position: absolute;
+            top: 14px;
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 16px;
+            pointer-events: none;
+            z-index: 10;
+            font-family: var(--font-heading);
+        }
+
+        .hud-item {
+            background: rgba(16, 12, 36, 0.68);
+            color: rgba(255, 255, 255, 0.78);
+            padding: 8px 18px;
+            border-radius: 999px;
+            font-weight: 800;
+            font-size: 1rem;
+            letter-spacing: 0.06em;
+            border: 2px solid rgba(255, 255, 255, 0.18);
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+            backdrop-filter: blur(6px);
+            transition: transform 0.25s ease, background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease, color 0.25s ease;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .hud-item.is-active {
+            background: linear-gradient(135deg, rgba(255, 110, 64, 0.92), rgba(255, 168, 38, 0.92));
+            color: #fff;
+            border-color: #FFF3B0;
+            transform: scale(1.1);
+            box-shadow: 0 0 22px rgba(255, 180, 60, 0.75), 0 8px 20px rgba(0, 0, 0, 0.45);
+        }
+
+        .hud-item.is-active .hud-value {
+            color: #FFF;
+            text-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+        }
+
+        .hud-item.is-done {
+            background: linear-gradient(135deg, rgba(28, 36, 74, 0.9), rgba(44, 62, 110, 0.9));
+            color: #ffffff;
+            border-color: rgba(105, 240, 174, 0.75);
+            box-shadow: 0 4px 14px rgba(0, 230, 118, 0.25);
+        }
+
+        .hud-item.is-done .hud-value {
+            color: #69F0AE;
+        }
+
+        .hud-value {
+            color: #FFD700;
+            margin-left: 4px;
+            font-weight: 900;
+        }
+
+        /* Buttons */
+        .btn-large {
+            background: linear-gradient(135deg, #FF512F, #F09819);
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.45);
+            padding: 1.2rem 3rem;
+            font-size: 1.5rem;
+            font-weight: 900;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 10px 24px rgba(255, 107, 60, 0.5);
+            transition: transform 0.2s, box-shadow 0.2s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-family: var(--font-heading), var(--font-jp);
+            letter-spacing: 0.04em;
+        }
+
+        .btn-large:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 32px rgba(255, 107, 60, 0.7);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.16);
+            border: 2px solid rgba(255, 255, 255, 0.75);
+            color: white;
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            margin-top: 1rem;
+            cursor: pointer;
+            text-decoration: none;
+            font-weight: 700;
+            transition: background 0.3s;
+            font-family: var(--font-jp);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.32);
+        }
+
+        /* Animations */
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.05);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+    </style>
+</head>
+
+<body>
+    <header class="glass-header">
+        <div class="logo">
+            <a href="index.html">
+                <img src="assets/hero_cover.jpg" alt="Nest Rock Logo"
+                    style="height: 40px; vertical-align: middle; margin-right: 10px;">
+                <span style="font-weight: 900; letter-spacing: 1px;">NEST ROCK</span>
+            </a>
+        </div>
+        <nav>
+            <ul>
+                <li><a href="chronicle.html">Chronicle</a></li>
+                <li><a href="guide.html">Interactive Map</a></li>
+                <li><a href="flyingnaurukun.html" class="active-link">Mini Game</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="game-intro">
+        <span class="game-intro-badge">MINI GAME</span>
+        <h1>FLYING NAURU-KUN</h1>
+        <p>ナウルから大阪・関西万博までは約<strong>5,000km</strong>！<br>
+            POWER・ANGLE・SPINの3つのタイミングを合わせて、ナウルくんを大屋根リングまで飛ばそう。</p>
+    </div>
+
+    <div class="game-wrapper">
+        <!-- Title Screen Overlay -->
+        <div id="titleScreen" class="overlay title-screen">
+            <div style="flex: 1;"></div>
+            <button class="btn-large pulse" onclick="startGame()" style="margin-bottom: 5rem; transform: scale(1.3);">
+                <i class="fa-solid fa-play"></i> START GAME
+            </button>
+        </div>
+
+        <!-- Result Screen Overlay -->
+        <div id="resultScreen" class="overlay result-screen hidden">
+            <div class="result-title" id="resultTitle">RESULT</div>
+            <div class="result-score" id="resultScore">0 km</div>
+            <div class="result-message" id="resultMsg">メッセージ</div>
+
+            <button class="btn-large" onclick="resetGame()">
+                <i class="fa-solid fa-rotate-right"></i> RETRY
+            </button>
+
+            <a href="index.html" class="btn-secondary">
+                <i class="fa-solid fa-home"></i> トップへ戻る
+            </a>
+        </div>
+
+        <!-- HUD (Heads Up Display) -->
+        <div id="gameHUD" class="hud hidden">
+            <div id="hudItemPower" class="hud-item">POWER: <span id="hudPower" class="hud-value">-</span></div>
+            <div id="hudItemAngle" class="hud-item">ANGLE: <span id="hudAngle" class="hud-value">-</span></div>
+            <div id="hudItemSpin" class="hud-item">SPIN: <span id="hudSpin" class="hud-value">-</span></div>
+        </div>
+
+        <canvas id="gameCanvas" width="800" height="600"></canvas>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('gameCanvas');
+        const ctx = canvas.getContext('2d');
+
+        let gameState = 'title'; // title, timing, throwing, result
+        let currentRound = 0; // 0=power, 1=angle, 2=spin
+        let barPosition = 0;
+        let barDirection = 1;
+        let barSpeed = 0.015; // Slower speed as requested
+
+        let power = 0;
+        let angle = 0;
+        let spin = 0;
+        let distance = 0;
+
+        const roundNames = ['POWER', 'ANGLE', 'SPIN'];
+        const roundColors = ['#FF4757', '#FFA502', '#1E90FF'];
+
+        // Visual-only state (trails, flashes, particles)
+        let cursorTrail = [];
+        let gaugeFlashAlpha = 0;
+        let gaugeFlashColor = '#FFFFFF';
+        let hitParticles = [];
+        const ambientMotes = Array.from({ length: 18 }, (_, i) => ({
+            x: (i * 47) % 800,
+            y: 120 + (i * 29) % 300,
+            r: 1.2 + (i % 3) * 0.8,
+            speed: 8 + (i % 5) * 4,
+            phase: i * 0.7
+        }));
+
+        canvas.width = 800;
+        canvas.height = 600;
+
+        function updateHUDStyles() {
+            const items = [
+                document.getElementById('hudItemPower'),
+                document.getElementById('hudItemAngle'),
+                document.getElementById('hudItemSpin')
+            ];
+            items.forEach((el, idx) => {
+                if (!el) return;
+                el.classList.remove('is-active', 'is-done');
+                if (gameState === 'timing') {
+                    if (idx < currentRound) {
+                        el.classList.add('is-done');
+                    } else if (idx === currentRound) {
+                        el.classList.add('is-active');
+                    }
+                } else if (gameState === 'cutin' || gameState === 'throwing') {
+                    el.classList.add('is-done');
+                }
+            });
+        }
+
+        function drawPalmTree(x, y, scale, sway, flip) {
+            ctx.save();
+            ctx.translate(x, y);
+            ctx.scale(flip ? -scale : scale, scale);
+
+            // Curved trunk
+            ctx.beginPath();
+            ctx.moveTo(-6, 0);
+            ctx.quadraticCurveTo(-14 + sway * 0.3, -45, -4 + sway, -95);
+            ctx.lineTo(4 + sway, -95);
+            ctx.quadraticCurveTo(-4 + sway * 0.3, -45, 7, 0);
+            ctx.closePath();
+            ctx.fillStyle = '#181026';
+            ctx.fill();
+
+            // Fronds
+            ctx.translate(sway, -95);
+            const frondAngles = [-2.5, -1.9, -1.2, -0.45, 0.25, 0.9];
+            frondAngles.forEach((ang, idx) => {
+                ctx.save();
+                ctx.rotate(ang + Math.sin(Date.now() / 700 + idx) * 0.04);
+                ctx.beginPath();
+                ctx.moveTo(0, 0);
+                ctx.quadraticCurveTo(22, -16, 48, 4);
+                ctx.quadraticCurveTo(22, -2, 0, 5);
+                ctx.closePath();
+                ctx.fillStyle = idx % 2 === 0 ? '#181026' : '#251738';
+                ctx.fill();
+                ctx.restore();
+            });
+
+            ctx.restore();
+        }
+
+        function drawSunsetCloud(cx, cy, w, h, tint) {
+            ctx.save();
+            ctx.fillStyle = tint;
+            ctx.beginPath();
+            ctx.ellipse(cx, cy, w * 0.5, h * 0.38, 0, 0, Math.PI * 2);
+            ctx.ellipse(cx - w * 0.26, cy + h * 0.08, w * 0.3, h * 0.28, 0, 0, Math.PI * 2);
+            ctx.ellipse(cx + w * 0.28, cy + h * 0.06, w * 0.32, h * 0.3, 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+        }
+
+        function drawDistantExpo(horizonY, time) {
+            ctx.save();
+            const ex = 695;
+            const ey = horizonY;
+
+            // Subtle warm horizon mist behind Expo
+            const glow = ctx.createRadialGradient(ex, ey - 10, 4, ex, ey - 10, 75);
+            glow.addColorStop(0, 'rgba(255, 220, 140, 0.35)');
+            glow.addColorStop(1, 'rgba(255, 160, 90, 0)');
+            ctx.fillStyle = glow;
+            ctx.fillRect(ex - 75, ey - 75, 150, 80);
+
+            // Distant peninsula / island strip
+            ctx.fillStyle = 'rgba(42, 22, 58, 0.72)';
+            ctx.beginPath();
+            ctx.moveTo(615, ey);
+            ctx.quadraticCurveTo(690, ey - 7, 775, ey);
+            ctx.closePath();
+            ctx.fill();
+
+            // Grand Ring (大屋根リング風シルエット)
+            ctx.strokeStyle = 'rgba(54, 24, 52, 0.85)';
+            ctx.lineWidth = 5;
+            ctx.beginPath();
+            ctx.ellipse(ex, ey - 6, 42, 11, 0, Math.PI, Math.PI * 2);
+            ctx.stroke();
+
+            // Ring vertical pillars
+            ctx.lineWidth = 1.5;
+            for (let px = -34; px <= 34; px += 8.5) {
+                ctx.beginPath();
+                ctx.moveTo(ex + px, ey - 1);
+                ctx.lineTo(ex + px, ey - 14);
+                ctx.stroke();
+            }
+
+            // Tiny pavilion silhouettes
+            ctx.fillStyle = 'rgba(54, 24, 52, 0.85)';
+            ctx.beginPath();
+            ctx.moveTo(ex - 22, ey - 2);
+            ctx.lineTo(ex - 14, ey - 22);
+            ctx.lineTo(ex - 6, ey - 2);
+            ctx.closePath();
+            ctx.fill();
+
+            ctx.fillRect(ex + 6, ey - 16, 12, 14);
+
+            // Target Flag / Beacon
+            ctx.strokeStyle = '#FFE082';
+            ctx.lineWidth = 1.5;
+            ctx.beginPath();
+            ctx.moveTo(ex, ey - 16);
+            ctx.lineTo(ex, ey - 36);
+            ctx.stroke();
+
+            const wave = Math.sin(time * 5) * 2;
+            ctx.fillStyle = '#FF5252';
+            ctx.beginPath();
+            ctx.moveTo(ex, ey - 36);
+            ctx.lineTo(ex + 13, ey - 32 + wave);
+            ctx.lineTo(ex, ey - 27);
+            ctx.closePath();
+            ctx.fill();
+
+            // Subtle pulsing beacon dot
+            const pulse = 0.5 + 0.5 * Math.sin(time * 4);
+            ctx.fillStyle = `rgba(255, 245, 160, ${0.45 + pulse * 0.5})`;
+            ctx.beginPath();
+            ctx.arc(ex, ey - 37, 2.5 + pulse * 1.5, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.restore();
+        }
+
+        function drawNauruIsland(horizonY, time) {
+            ctx.save();
+
+            // Nest Rock silhouette off the coast (signature limestone outcrop)
+            ctx.fillStyle = '#241436';
+            ctx.beginPath();
+            ctx.moveTo(198, horizonY + 12);
+            ctx.lineTo(204, horizonY - 22);
+            ctx.quadraticCurveTo(212, horizonY - 30, 222, horizonY - 20);
+            ctx.lineTo(228, horizonY - 6);
+            ctx.lineTo(234, horizonY + 12);
+            ctx.closePath();
+            ctx.fill();
+
+            // Main Nauru island headland (left foreground launch site)
+            const islandGrad = ctx.createLinearGradient(0, horizonY - 20, 0, canvas.height);
+            islandGrad.addColorStop(0, '#3a2248');
+            islandGrad.addColorStop(0.35, '#261436');
+            islandGrad.addColorStop(1, '#12081f');
+            ctx.fillStyle = islandGrad;
+            ctx.beginPath();
+            ctx.moveTo(0, horizonY - 8);
+            ctx.quadraticCurveTo(85, horizonY - 14, 155, horizonY + 18);
+            ctx.quadraticCurveTo(205, horizonY + 46, 225, canvas.height);
+            ctx.lineTo(0, canvas.height);
+            ctx.closePath();
+            ctx.fill();
+
+            // Warm sunset rim-light along the beach slope
+            ctx.strokeStyle = 'rgba(255, 180, 95, 0.55)';
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.moveTo(0, horizonY - 8);
+            ctx.quadraticCurveTo(85, horizonY - 14, 155, horizonY + 18);
+            ctx.stroke();
+
+            // Sand/Launch patch
+            ctx.fillStyle = 'rgba(235, 165, 95, 0.25)';
+            ctx.beginPath();
+            ctx.ellipse(108, horizonY + 18, 56, 12, 0.12, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Palm trees swaying gently in sea breeze
+            const sway = Math.sin(time * 1.6) * 4;
+            drawPalmTree(34, horizonY + 12, 1.08, sway, false);
+            drawPalmTree(72, horizonY + 28, 0.78, sway * 0.8, true);
+
+            ctx.restore();
+        }
+
+        function drawBackground() {
+            const time = Date.now() / 1000;
+            const horizonY = canvas.height - 155; // 445
+
+            ctx.save();
+
+            // 1. South Pacific Sunset Sky
+            const skyGrad = ctx.createLinearGradient(0, 0, 0, horizonY);
+            skyGrad.addColorStop(0, '#17113A');
+            skyGrad.addColorStop(0.32, '#4A2056');
+            skyGrad.addColorStop(0.65, '#B23A5A');
+            skyGrad.addColorStop(0.86, '#F26A36');
+            skyGrad.addColorStop(1, '#FFD166');
+            ctx.fillStyle = skyGrad;
+            ctx.fillRect(0, 0, canvas.width, horizonY + 2);
+
+            // Subtle stars in upper twilight sky
+            ctx.fillStyle = 'rgba(255, 245, 220, 0.55)';
+            for (let i = 0; i < 22; i++) {
+                const sx = (i * 97 + 31) % canvas.width;
+                const sy = 16 + ((i * 53) % 130);
+                const tw = 0.4 + 0.6 * Math.abs(Math.sin(time * 1.8 + i));
+                ctx.globalAlpha = tw * 0.65;
+                ctx.beginPath();
+                ctx.arc(sx, sy, (i % 2 === 0 ? 1.4 : 0.9), 0, Math.PI * 2);
+                ctx.fill();
+            }
+            ctx.globalAlpha = 1;
+
+            // 2. Setting Sun & Atmospheric Glow
+            const sunX = 515;
+            const sunY = horizonY - 22;
+            const sunHalo = ctx.createRadialGradient(sunX, sunY, 12, sunX, sunY, 210);
+            sunHalo.addColorStop(0, 'rgba(255, 245, 190, 0.95)');
+            sunHalo.addColorStop(0.25, 'rgba(255, 185, 70, 0.55)');
+            sunHalo.addColorStop(0.6, 'rgba(245, 95, 65, 0.2)');
+            sunHalo.addColorStop(1, 'rgba(245, 95, 65, 0)');
+            ctx.fillStyle = sunHalo;
+            ctx.fillRect(sunX - 210, sunY - 210, 420, 300);
+
+            const sunDisc = ctx.createLinearGradient(sunX, sunY - 46, sunX, sunY + 46);
+            sunDisc.addColorStop(0, '#FFF8D6');
+            sunDisc.addColorStop(0.65, '#FFC145');
+            sunDisc.addColorStop(1, '#FF6B35');
+            ctx.fillStyle = sunDisc;
+            ctx.beginPath();
+            ctx.arc(sunX, sunY, 46, 0, Math.PI * 2);
+            ctx.fill();
+
+            // 3. Drifting Layered Sunset Clouds
+            const c1 = ((time * 10) % (canvas.width + 260)) - 130;
+            const c2 = ((time * 16 + 340) % (canvas.width + 260)) - 130;
+            const c3 = ((time * 7 + 620) % (canvas.width + 260)) - 130;
+            drawSunsetCloud(c1, 108, 175, 48, 'rgba(255, 145, 125, 0.26)');
+            drawSunsetCloud(c2, 168, 210, 56, 'rgba(255, 190, 120, 0.28)');
+            drawSunsetCloud(c3, 232, 150, 38, 'rgba(255, 220, 150, 0.24)');
+
+            // 4. Distant Expo Silhouette on Right Horizon
+            drawDistantExpo(horizonY, time);
+
+            // 5. Ocean Gradient
+            const oceanGrad = ctx.createLinearGradient(0, horizonY, 0, canvas.height);
+            oceanGrad.addColorStop(0, '#9E4760');
+            oceanGrad.addColorStop(0.18, '#3B4878');
+            oceanGrad.addColorStop(0.55, '#1B3A6B');
+            oceanGrad.addColorStop(1, '#0B1D3A');
+            ctx.fillStyle = oceanGrad;
+            ctx.fillRect(0, horizonY, canvas.width, canvas.height - horizonY);
+
+            // Sun Road (shimmering reflection path on water)
+            for (let row = 0; row < 16; row++) {
+                const ry = horizonY + 4 + row * 9;
+                const progress = row / 16;
+                const baseW = 78 - progress * 34;
+                const wobble = Math.sin(time * 3.2 + row * 0.9) * (6 + progress * 10);
+                const alpha = 0.65 * (1 - progress * 0.72);
+                ctx.fillStyle = `rgba(255, 214, 110, ${alpha})`;
+                ctx.beginPath();
+                ctx.roundRect(sunX - baseW / 2 + wobble, ry, baseW, 3.2, 2);
+                ctx.fill();
+            }
+
+            // 6. Multi-layered Rolling Waves
+            for (let layer = 0; layer < 4; layer++) {
+                const baseY = horizonY + 20 + layer * 34;
+                const amp = 3 + layer * 1.4;
+                const freq = 0.022 - layer * 0.003;
+                const speed = (layer % 2 === 0 ? 1 : -1) * (1.2 + layer * 0.35);
+
+                ctx.beginPath();
+                ctx.moveTo(0, canvas.height);
+                for (let x = 0; x <= canvas.width; x += 16) {
+                    const y = baseY + Math.sin(x * freq + time * speed + layer) * amp;
+                    ctx.lineTo(x, y);
+                }
+                ctx.lineTo(canvas.width, canvas.height);
+                ctx.closePath();
+                ctx.fillStyle = `rgba(12, 34, 72, ${0.28 + layer * 0.14})`;
+                ctx.fill();
+
+                // Seafoam / sunset glint line on wave crest
+                ctx.beginPath();
+                for (let x = 0; x <= canvas.width; x += 16) {
+                    const y = baseY + Math.sin(x * freq + time * speed + layer) * amp;
+                    if (x === 0) ctx.moveTo(x, y);
+                    else ctx.lineTo(x, y);
+                }
+                ctx.strokeStyle = `rgba(255, 215, 165, ${0.22 - layer * 0.03})`;
+                ctx.lineWidth = 1.6;
+                ctx.stroke();
+            }
+
+            // 7. Ambient Sunset Sea-Breeze Motes
+            ambientMotes.forEach((m) => {
+                const mx = (m.x + time * m.speed) % canvas.width;
+                const my = m.y + Math.sin(time * 1.5 + m.phase) * 8;
+                ctx.fillStyle = 'rgba(255, 225, 150, 0.35)';
+                ctx.beginPath();
+                ctx.arc(mx, my, m.r, 0, Math.PI * 2);
+                ctx.fill();
+            });
+
+            // 8. Nauru Island Foreground (Left)
+            drawNauruIsland(horizonY, time);
+
+            ctx.restore();
+        }
+
+        function drawLaunchCharacter(time) {
+            if (gameState !== 'timing') return;
+
+            const horizonY = canvas.height - 155;
+            const charX = 112;
+            const bob = Math.sin(time * 3.8) * 3;
+            const charY = horizonY - 26 + bob;
+
+            ctx.save();
+            ctx.translate(charX, charY);
+
+            // Ground shadow
+            ctx.fillStyle = 'rgba(0, 0, 0, 0.42)';
+            ctx.beginPath();
+            ctx.ellipse(0, 44 - bob, 32, 8, 0, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Step-linked visual charge effects behind character
+            if (currentRound === 0) {
+                // POWER phase: rising fiery aura + focus lines + sand dust
+                const pulse = 0.7 + 0.3 * Math.sin(time * 10);
+                const aura = ctx.createRadialGradient(0, 0, 8, 0, 0, 72);
+                aura.addColorStop(0, `rgba(255, 95, 65, ${0.48 * pulse})`);
+                aura.addColorStop(1, 'rgba(255, 70, 50, 0)');
+                ctx.fillStyle = aura;
+                ctx.beginPath();
+                ctx.arc(0, 0, 72, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Concentration rays
+                ctx.strokeStyle = `rgba(255, 210, 120, ${0.45 * pulse})`;
+                ctx.lineWidth = 2;
+                for (let i = 0; i < 8; i++) {
+                    const a = (i / 8) * Math.PI * 2 + time * 1.2;
+                    ctx.beginPath();
+                    ctx.moveTo(Math.cos(a) * 42, Math.sin(a) * 42);
+                    ctx.lineTo(Math.cos(a) * 66, Math.sin(a) * 66);
+                    ctx.stroke();
+                }
+
+                // Sand puffs at feet
+                for (let i = 0; i < 4; i++) {
+                    const side = i % 2 === 0 ? -1 : 1;
+                    const drift = ((time * 28 + i * 11) % 24);
+                    ctx.fillStyle = `rgba(255, 215, 165, ${0.5 - drift / 50})`;
+                    ctx.beginPath();
+                    ctx.arc(side * (16 + drift), 38 - drift * 0.4, 5 + drift * 0.25, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+            } else if (currentRound === 1) {
+                // ANGLE phase: power glow + forward aim arc guide
+                const pRatio = Math.max(0.25, power / 100);
+                const aura = ctx.createRadialGradient(0, 0, 10, 0, 0, 68);
+                aura.addColorStop(0, `rgba(255, 165, 30, ${0.45 * pRatio})`);
+                aura.addColorStop(1, 'rgba(255, 165, 30, 0)');
+                ctx.fillStyle = aura;
+                ctx.beginPath();
+                ctx.arc(0, 0, 68, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Dotted launch angle guide reflecting live angle gauge position
+                const aimRad = Math.PI - (barPosition * Math.PI); // same mapping as needle
+                const guideAngle = -Math.max(0.22, Math.min(1.35, aimRad * 0.75 + 0.15));
+                ctx.save();
+                ctx.setLineDash([7, 7]);
+                ctx.lineDashOffset = -time * 40;
+                ctx.strokeStyle = 'rgba(255, 235, 130, 0.85)';
+                ctx.lineWidth = 3;
+                ctx.beginPath();
+                ctx.moveTo(18, -10);
+                ctx.quadraticCurveTo(
+                    18 + Math.cos(guideAngle) * 110,
+                    -10 + Math.sin(guideAngle) * 110,
+                    18 + Math.cos(guideAngle) * 195,
+                    -10 + Math.sin(guideAngle) * 195 - 15
+                );
+                ctx.stroke();
+                ctx.restore();
+            } else if (currentRound === 2) {
+                // SPIN phase: energetic cyan-gold wind vortex around character
+                const aura = ctx.createRadialGradient(0, 0, 10, 0, 0, 74);
+                aura.addColorStop(0, 'rgba(40, 180, 255, 0.48)');
+                aura.addColorStop(1, 'rgba(40, 180, 255, 0)');
+                ctx.fillStyle = aura;
+                ctx.beginPath();
+                ctx.arc(0, 0, 74, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            // Character sprite
+            ctx.save();
+            if (currentRound === 1) {
+                ctx.rotate(0.08);
+            } else if (currentRound === 2) {
+                ctx.rotate(Math.sin(time * 12) * 0.06);
+            }
+
+            if (charImg.complete && charImg.naturalWidth !== 0) {
+                ctx.shadowColor = 'rgba(255, 200, 110, 0.5)';
+                ctx.shadowBlur = 12;
+                ctx.drawImage(charImg, -46, -50, 92, 92);
+            } else {
+                ctx.fillStyle = '#FFD700';
+                ctx.beginPath();
+                ctx.arc(0, -4, 34, 0, Math.PI * 2);
+                ctx.fill();
+            }
+            ctx.restore();
+
+            // Front wind slash rings during SPIN phase
+            if (currentRound === 2) {
+                for (let r = 0; r < 2; r++) {
+                    const rot = time * (6 + r * 3) + r * Math.PI;
+                    ctx.strokeStyle = r === 0 ? 'rgba(130, 230, 255, 0.9)' : 'rgba(255, 240, 150, 0.8)';
+                    ctx.lineWidth = 3;
+                    ctx.beginPath();
+                    ctx.ellipse(0, 0, 54, 22, r === 0 ? -0.25 : 0.25, rot, rot + Math.PI * 1.15);
+                    ctx.stroke();
+                }
+            }
+
+            ctx.restore();
+        }
+
+        function drawGaugeHeading(title, subtitle, cx, titleY, subY, accentColor) {
+            ctx.save();
+
+            // Bold arcade title with dark outline and drop shadow
+            ctx.font = '900 44px "Outfit", sans-serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+
+            ctx.shadowColor = 'rgba(0, 0, 0, 0.65)';
+            ctx.shadowBlur = 10;
+            ctx.shadowOffsetY = 3;
+
+            ctx.lineWidth = 7;
+            ctx.strokeStyle = '#140c29';
+            ctx.strokeText(title, cx, titleY);
+
+            const tGrad = ctx.createLinearGradient(cx, titleY - 22, cx, titleY + 22);
+            tGrad.addColorStop(0, '#FFFFFF');
+            tGrad.addColorStop(0.65, '#FFE8A3');
+            tGrad.addColorStop(1, accentColor);
+            ctx.fillStyle = tGrad;
+            ctx.fillText(title, cx, titleY);
+
+            // High-contrast subtitle pill
+            ctx.shadowBlur = 0;
+            ctx.shadowOffsetY = 0;
+            ctx.font = '700 15px "Zen Kaku Gothic New", "Outfit", sans-serif';
+            const textW = ctx.measureText(subtitle).width;
+            const pillW = textW + 28;
+            const pillH = 26;
+
+            ctx.fillStyle = 'rgba(14, 10, 32, 0.72)';
+            ctx.beginPath();
+            ctx.roundRect(cx - pillW / 2, subY - pillH / 2, pillW, pillH, 13);
+            ctx.fill();
+
+            ctx.strokeStyle = 'rgba(255, 220, 140, 0.45)';
+            ctx.lineWidth = 1.5;
+            ctx.stroke();
+
+            ctx.fillStyle = '#FFF7DF';
+            ctx.fillText(subtitle, cx, subY + 0.5);
+
+            ctx.restore();
+        }
+
+        function spawnHitParticles(score, round) {
+            let ox = canvas.width / 2;
+            let oy = canvas.height / 2;
+
+            if (round === 0) {
+                const barWidth = 500;
+                const barX = (canvas.width - barWidth) / 2;
+                const barY = canvas.height / 2 + 100;
+                ox = barX + barWidth * barPosition;
+                oy = barY + 20;
+            } else if (round === 1) {
+                const cx = canvas.width / 2;
+                const cy = canvas.height / 2 + 120;
+                const radius = 150;
+                const angleRad = Math.PI - (barPosition * Math.PI);
+                ox = cx + Math.cos(-angleRad) * (radius - 10);
+                oy = cy + Math.sin(-angleRad) * (radius - 10);
+            } else if (round === 2) {
+                const cx = canvas.width / 2;
+                const cy = canvas.height / 2 + 50;
+                const radius = 100;
+                const angleRad = (barPosition * Math.PI * 2) - Math.PI / 2;
+                ox = cx + Math.cos(angleRad) * radius;
+                oy = cy + Math.sin(angleRad) * radius;
+            }
+
+            const isGreat = score >= 80;
+            const isGood = score >= 50;
+            const count = isGreat ? 34 : (isGood ? 20 : 12);
+
+            for (let i = 0; i < count; i++) {
+                const ang = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.4;
+                const spd = isGreat ? (3 + Math.random() * 6) : (1.5 + Math.random() * 3.5);
+                let color = '#90CAF9';
+                if (isGreat) {
+                    const palette = ['#FFD700', '#FF5252', '#69F0AE', '#FFF176', '#FF80AB'];
+                    color = palette[i % palette.length];
+                } else if (isGood) {
+                    color = i % 2 === 0 ? '#69F0AE' : '#FFF59D';
+                }
+
+                hitParticles.push({
+                    x: ox,
+                    y: oy,
+                    vx: Math.cos(ang) * spd,
+                    vy: Math.sin(ang) * spd - (isGreat ? 1.5 : 0.5),
+                    size: isGreat ? (3.5 + Math.random() * 4) : (2.5 + Math.random() * 2.5),
+                    alpha: 1,
+                    decay: isGreat ? 0.022 : 0.03,
+                    color,
+                    isStar: isGreat && i % 3 === 0
+                });
+            }
+
+            gaugeFlashAlpha = 1;
+            gaugeFlashColor = isGreat ? '#FFF59D' : (isGood ? '#B9F6CA' : '#CFD8DC');
+        }
+
+        function updateAndDrawParticles() {
+            if (gaugeFlashAlpha > 0) {
+                gaugeFlashAlpha = Math.max(0, gaugeFlashAlpha - 0.06);
+            }
+
+            if (hitParticles.length === 0) return;
+
+            ctx.save();
+            for (let i = hitParticles.length - 1; i >= 0; i--) {
+                const p = hitParticles[i];
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vy += 0.12;
+                p.alpha -= p.decay;
+
+                if (p.alpha <= 0) {
+                    hitParticles.splice(i, 1);
+                    continue;
+                }
+
+                ctx.globalAlpha = p.alpha;
+                ctx.fillStyle = p.color;
+                if (p.isStar) {
+                    ctx.save();
+                    ctx.translate(p.x, p.y);
+                    ctx.rotate(p.alpha * 6);
+                    ctx.fillRect(-p.size, -p.size * 0.35, p.size * 2, p.size * 0.7);
+                    ctx.fillRect(-p.size * 0.35, -p.size, p.size * 0.7, p.size * 2);
+                    ctx.restore();
+                } else {
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+            }
+            ctx.restore();
+        }
+
+        // Load character image
+        const charImg = new Image();
+        charImg.src = 'assets/character_stand.png';
+
+        // Load Background Images
+        const titleBgImg = new Image();
+        titleBgImg.src = 'img/title.jpg';
+
+        const bgBadImg = new Image();
+        bgBadImg.src = 'assets/hero_cover.jpg';
+
+        const bgMidImg = new Image();
+        bgMidImg.src = 'assets/landing_cover.jpg';
+
+
+        let showFeedback = false;
+        let feedbackText = "";
+        let feedbackColor = "";
+        let feedbackScale = 1;
+
+        function getFeedback(score) {
+            if (score >= 98) return { text: "PERFECT!!", color: "#FF0055" };
+            if (score >= 80) return { text: "GREAT!", color: "#FF9900" };
+            if (score >= 50) return { text: "GOOD", color: "#00CC00" };
+            return { text: "BAD...", color: "#666" };
+        }
+
+        function drawPowerBar() {
+            const barWidth = 500;
+            const barHeight = 40;
+            const barX = (canvas.width - barWidth) / 2;
+            const barY = canvas.height / 2 + 100;
+
+            // Heading & Hint Text
+            drawGaugeHeading("POWER", '緑のゾーンを狙ってクリック!', canvas.width / 2, barY - 72, barY - 30, roundColors[0]);
+
+            ctx.save();
+
+            // Outer frame + drop shadow
+            ctx.shadowColor = 'rgba(0, 0, 0, 0.55)';
+            ctx.shadowBlur = 16;
+            ctx.shadowOffsetY = 5;
+
+            ctx.fillStyle = '#15102b';
+            ctx.beginPath();
+            ctx.roundRect(barX - 5, barY - 5, barWidth + 10, barHeight + 10, 25);
+            ctx.fill();
+
+            ctx.shadowBlur = 0;
+            ctx.shadowOffsetY = 0;
+
+            // Recessed Track Background
+            const trackGrad = ctx.createLinearGradient(0, barY, 0, barY + barHeight);
+            trackGrad.addColorStop(0, '#1e1640');
+            trackGrad.addColorStop(0.5, '#2b2255');
+            trackGrad.addColorStop(1, '#140e2c');
+            ctx.fillStyle = trackGrad;
+            ctx.beginPath();
+            ctx.roundRect(barX, barY, barWidth, barHeight, 20);
+            ctx.fill();
+
+            // Target Zone (EXACT coordinates: targetX to targetX + targetZone)
+            const targetZone = 100;
+            const targetX = barX + (barWidth - targetZone) / 2;
+
+            ctx.save();
+            ctx.beginPath();
+            ctx.rect(targetX, barY, targetZone, barHeight);
+            ctx.clip();
+
+            const greenGrad = ctx.createLinearGradient(targetX, barY, targetX + targetZone, barY);
+            greenGrad.addColorStop(0, '#00C853');
+            greenGrad.addColorStop(0.5, '#69F0AE');
+            greenGrad.addColorStop(1, '#00C853');
+            ctx.fillStyle = greenGrad;
+            ctx.fillRect(targetX, barY, targetZone, barHeight);
+
+            // Top gloss inside green zone
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.28)';
+            ctx.fillRect(targetX, barY, targetZone, barHeight * 0.38);
+
+            // Crisp exact boundary lines inside zone
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.75)';
+            ctx.fillRect(targetX, barY, 2, barHeight);
+            ctx.fillRect(targetX + targetZone - 2, barY, 2, barHeight);
+            ctx.restore();
+
+            // Center Just Line
+            ctx.fillStyle = '#FFFFFF';
+            ctx.fillRect(barX + barWidth / 2 - 2, barY, 4, barHeight);
+
+            // Top/bottom diamond markers at center
+            const midX = barX + barWidth / 2;
+            ctx.fillStyle = '#FFE082';
+            ctx.beginPath();
+            ctx.moveTo(midX, barY - 2);
+            ctx.lineTo(midX - 6, barY - 10);
+            ctx.lineTo(midX + 6, barY - 10);
+            ctx.closePath();
+            ctx.fill();
+
+            ctx.beginPath();
+            ctx.moveTo(midX, barY + barHeight + 2);
+            ctx.lineTo(midX - 6, barY + barHeight + 10);
+            ctx.lineTo(midX + 6, barY + barHeight + 10);
+            ctx.closePath();
+            ctx.fill();
+
+            // Outer Frame Border & Gloss Highlight
+            ctx.strokeStyle = 'rgba(255, 224, 150, 0.65)';
+            ctx.lineWidth = 2.5;
+            ctx.beginPath();
+            ctx.roundRect(barX - 4, barY - 4, barWidth + 8, barHeight + 8, 24);
+            ctx.stroke();
+
+            // Hit flash overlay
+            if (gaugeFlashAlpha > 0) {
+                ctx.fillStyle = gaugeFlashColor;
+                ctx.globalAlpha = gaugeFlashAlpha * 0.55;
+                ctx.beginPath();
+                ctx.roundRect(barX, barY, barWidth, barHeight, 20);
+                ctx.fill();
+                ctx.globalAlpha = 1;
+            }
+
+            // Moving Indicator + Motion Trail
+            const indicatorX = barX + (barWidth * barPosition);
+            const indicatorY = barY + barHeight / 2;
+
+            if (!showFeedback) {
+                cursorTrail.push({ x: indicatorX, y: indicatorY });
+                if (cursorTrail.length > 7) cursorTrail.shift();
+            }
+
+            for (let i = 0; i < cursorTrail.length - 1; i++) {
+                const t = cursorTrail[i];
+                const ratio = (i + 1) / cursorTrail.length;
+                ctx.fillStyle = `rgba(255, 71, 87, ${ratio * 0.28})`;
+                ctx.beginPath();
+                ctx.arc(t.x, t.y, 12 + ratio * 10, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            ctx.shadowColor = 'rgba(255, 71, 87, 0.85)';
+            ctx.shadowBlur = 14;
+            ctx.fillStyle = '#FFFFFF';
+            ctx.beginPath();
+            ctx.arc(indicatorX, indicatorY, 26, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.shadowBlur = 0;
+            ctx.fillStyle = roundColors[0];
+            ctx.beginPath();
+            ctx.arc(indicatorX, indicatorY, 22, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.fillStyle = 'white';
+            ctx.beginPath();
+            ctx.arc(indicatorX, indicatorY, 8, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.restore();
+        }
+
+        function drawAngleGauge() {
+            const cx = canvas.width / 2;
+            const cy = canvas.height / 2 + 120;
+            const radius = 150;
+
+            // Heading & Hint Text
+            drawGaugeHeading("ANGLE", '真上で止めろ!', cx, cy - radius - 64, cy - radius - 22, roundColors[1]);
+
+            ctx.save();
+
+            // Outer Backing Semicircle Frame
+            ctx.shadowColor = 'rgba(0, 0, 0, 0.55)';
+            ctx.shadowBlur = 14;
+            ctx.beginPath();
+            ctx.arc(cx, cy, radius, Math.PI, 0);
+            ctx.strokeStyle = '#140e2c';
+            ctx.lineWidth = 38;
+            ctx.lineCap = 'round';
+            ctx.stroke();
+
+            ctx.shadowBlur = 0;
+
+            // Gauge Track
+            ctx.beginPath();
+            ctx.arc(cx, cy, radius, Math.PI, 0);
+            ctx.strokeStyle = '#251d4a';
+            ctx.lineWidth = 30;
+            ctx.lineCap = 'round';
+            ctx.stroke();
+
+            // Rim border
+            ctx.beginPath();
+            ctx.arc(cx, cy, radius + 17, Math.PI, 0);
+            ctx.strokeStyle = 'rgba(255, 224, 150, 0.55)';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+
+            // Target Zone (EXACT angles: -PI/2 - 0.2 to -PI/2 + 0.2, butt cap so edges stay exact)
+            const greenGrad = ctx.createLinearGradient(cx - 35, cy - radius, cx + 35, cy - radius);
+            greenGrad.addColorStop(0, '#00C853');
+            greenGrad.addColorStop(0.5, '#69F0AE');
+            greenGrad.addColorStop(1, '#00C853');
+
+            ctx.beginPath();
+            ctx.arc(cx, cy, radius, -Math.PI / 2 - 0.2, -Math.PI / 2 + 0.2);
+            ctx.strokeStyle = greenGrad;
+            ctx.lineWidth = 30;
+            ctx.lineCap = 'butt';
+            ctx.stroke();
+
+            // Exact Just Center Line & Triangle Marker
+            ctx.strokeStyle = '#FFFFFF';
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.moveTo(cx, cy - radius - 15);
+            ctx.lineTo(cx, cy - radius + 15);
+            ctx.stroke();
+
+            ctx.fillStyle = '#FFE082';
+            ctx.beginPath();
+            ctx.moveTo(cx, cy - radius - 19);
+            ctx.lineTo(cx - 6, cy - radius - 28);
+            ctx.lineTo(cx + 6, cy - radius - 28);
+            ctx.closePath();
+            ctx.fill();
+
+            // Hit Flash
+            if (gaugeFlashAlpha > 0) {
+                ctx.beginPath();
+                ctx.arc(cx, cy, radius, Math.PI, 0);
+                ctx.strokeStyle = gaugeFlashColor;
+                ctx.globalAlpha = gaugeFlashAlpha * 0.5;
+                ctx.lineWidth = 30;
+                ctx.stroke();
+                ctx.globalAlpha = 1;
+            }
+
+            // Needle
+            const angleRad = Math.PI - (barPosition * Math.PI);
+            const nx = cx + Math.cos(-angleRad) * (radius - 10);
+            const ny = cy + Math.sin(-angleRad) * (radius - 10);
+
+            if (!showFeedback) {
+                cursorTrail.push({ x: nx, y: ny });
+                if (cursorTrail.length > 7) cursorTrail.shift();
+            }
+
+            for (let i = 0; i < cursorTrail.length - 1; i++) {
+                const t = cursorTrail[i];
+                const ratio = (i + 1) / cursorTrail.length;
+                ctx.strokeStyle = `rgba(255, 165, 2, ${ratio * 0.32})`;
+                ctx.lineWidth = 4;
+                ctx.beginPath();
+                ctx.moveTo(cx, cy);
+                ctx.lineTo(t.x, t.y);
+                ctx.stroke();
+            }
+
+            // Needle shadow & outline
+            ctx.shadowColor = 'rgba(255, 165, 2, 0.85)';
+            ctx.shadowBlur = 12;
+            ctx.beginPath();
+            ctx.moveTo(cx, cy);
+            ctx.lineTo(nx, ny);
+            ctx.strokeStyle = '#FFFFFF';
+            ctx.lineWidth = 9;
+            ctx.lineCap = 'round';
+            ctx.stroke();
+
+            ctx.shadowBlur = 0;
+            ctx.beginPath();
+            ctx.moveTo(cx, cy);
+            ctx.lineTo(nx, ny);
+            ctx.strokeStyle = roundColors[1];
+            ctx.lineWidth = 5;
+            ctx.lineCap = 'round';
+            ctx.stroke();
+
+            // Needle tip target orb
+            ctx.fillStyle = '#FFFFFF';
+            ctx.beginPath();
+            ctx.arc(nx, ny, 9, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = roundColors[1];
+            ctx.beginPath();
+            ctx.arc(nx, ny, 5, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Pivot
+            ctx.fillStyle = '#140e2c';
+            ctx.beginPath();
+            ctx.arc(cx, cy, 14, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.strokeStyle = '#FFE082';
+            ctx.lineWidth = 2.5;
+            ctx.stroke();
+            ctx.fillStyle = '#FFFFFF';
+            ctx.beginPath();
+            ctx.arc(cx, cy, 5, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.restore();
+        }
+
+        function drawSpinWheel() {
+            const cx = canvas.width / 2;
+            const cy = canvas.height / 2 + 50;
+            const radius = 100;
+
+            // Heading & Hint Text
+            drawGaugeHeading("SPIN", 'てっぺんで止めろ!', cx, cy - radius - 64, cy - radius - 22, roundColors[2]);
+
+            ctx.save();
+
+            // Outer Wheel Frame
+            ctx.shadowColor = 'rgba(0, 0, 0, 0.55)';
+            ctx.shadowBlur = 14;
+            ctx.beginPath();
+            ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+            ctx.strokeStyle = '#140e2c';
+            ctx.lineWidth = 28;
+            ctx.stroke();
+
+            ctx.shadowBlur = 0;
+
+            // Wheel Track
+            ctx.beginPath();
+            ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+            ctx.strokeStyle = '#251d4a';
+            ctx.lineWidth = 20;
+            ctx.stroke();
+
+            // Rim glow
+            ctx.beginPath();
+            ctx.arc(cx, cy, radius + 13, 0, Math.PI * 2);
+            ctx.strokeStyle = 'rgba(130, 210, 255, 0.55)';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+
+            // Target (Top - EXACT angles: -PI/2 - 0.2 to -PI/2 + 0.2)
+            const greenGrad = ctx.createLinearGradient(cx - 25, cy - radius, cx + 25, cy - radius);
+            greenGrad.addColorStop(0, '#00C853');
+            greenGrad.addColorStop(0.5, '#69F0AE');
+            greenGrad.addColorStop(1, '#00C853');
+
+            ctx.beginPath();
+            ctx.arc(cx, cy, radius, -Math.PI / 2 - 0.2, -Math.PI / 2 + 0.2);
+            ctx.strokeStyle = greenGrad;
+            ctx.lineWidth = 20;
+            ctx.lineCap = 'butt';
+            ctx.stroke();
+
+            // Center Just Tick & Triangle
+            ctx.strokeStyle = '#FFFFFF';
+            ctx.lineWidth = 3;
+            ctx.beginPath();
+            ctx.moveTo(cx, cy - radius - 10);
+            ctx.lineTo(cx, cy - radius + 10);
+            ctx.stroke();
+
+            ctx.fillStyle = '#FFE082';
+            ctx.beginPath();
+            ctx.moveTo(cx, cy - radius - 13);
+            ctx.lineTo(cx - 5, cy - radius - 21);
+            ctx.lineTo(cx + 5, cy - radius - 21);
+            ctx.closePath();
+            ctx.fill();
+
+            // Hit Flash
+            if (gaugeFlashAlpha > 0) {
+                ctx.beginPath();
+                ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+                ctx.strokeStyle = gaugeFlashColor;
+                ctx.globalAlpha = gaugeFlashAlpha * 0.5;
+                ctx.lineWidth = 20;
+                ctx.stroke();
+                ctx.globalAlpha = 1;
+            }
+
+            // Rotating Marker + Motion Trail
+            const angleRad = (barPosition * Math.PI * 2) - Math.PI / 2;
+            const mx = cx + Math.cos(angleRad) * radius;
+            const my = cy + Math.sin(angleRad) * radius;
+
+            if (!showFeedback) {
+                cursorTrail.push({ x: mx, y: my });
+                if (cursorTrail.length > 7) cursorTrail.shift();
+            }
+
+            for (let i = 0; i < cursorTrail.length - 1; i++) {
+                const t = cursorTrail[i];
+                const ratio = (i + 1) / cursorTrail.length;
+                ctx.fillStyle = `rgba(30, 144, 255, ${ratio * 0.32})`;
+                ctx.beginPath();
+                ctx.arc(t.x, t.y, 10 + ratio * 8, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            ctx.shadowColor = 'rgba(30, 144, 255, 0.9)';
+            ctx.shadowBlur = 14;
+            ctx.fillStyle = '#FFFFFF';
+            ctx.beginPath();
+            ctx.arc(mx, my, 23, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.shadowBlur = 0;
+            ctx.fillStyle = roundColors[2];
+            ctx.beginPath();
+            ctx.arc(mx, my, 19, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.fillStyle = 'white';
+            ctx.beginPath();
+            ctx.arc(mx, my, 7, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.restore();
+        }
+
+        function drawFeedbackOverlay() {
+            if (!showFeedback) return;
+
+            ctx.save();
+            ctx.translate(canvas.width / 2, canvas.height / 2);
+            ctx.scale(feedbackScale, feedbackScale);
+
+            ctx.shadowColor = 'rgba(0, 0, 0, 0.6)';
+            ctx.shadowBlur = 14;
+            ctx.fillStyle = feedbackColor;
+            ctx.strokeStyle = 'white';
+            ctx.lineWidth = 7;
+            ctx.font = '900 64px "Outfit", sans-serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+
+            ctx.strokeText(feedbackText, 0, 0);
+            ctx.fillText(feedbackText, 0, 0);
+
+            ctx.restore();
+
+            // Animate pop
+            if (feedbackScale > 1) {
+                feedbackScale -= 0.05;
+            }
+        }
+
+        let cutinStartTime = 0;
+        const CUTIN_DURATION = 1000; // doubled from 500ms
+
+
+
+
+        function drawCutinAnimation() {
+            const elapsed = Date.now() - cutinStartTime;
+            const t = Math.min(elapsed / CUTIN_DURATION, 1);
+            ctx.fillStyle = '#0b0620';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            ctx.save();
+            ctx.translate(canvas.width / 2, canvas.height / 2);
+            ctx.strokeStyle = 'rgba(255,213,79,0.55)';
+            ctx.lineWidth = 3;
+            for (let i = 0; i < 36; i++) {
+                const a = (i / 36) * Math.PI * 2 + t * 0.6;
+                const r0 = 120 + (i % 3) * 40;
+                ctx.beginPath();
+                ctx.moveTo(Math.cos(a) * r0, Math.sin(a) * r0);
+                ctx.lineTo(Math.cos(a) * 560, Math.sin(a) * 560);
+                ctx.stroke();
+            }
+            ctx.restore();
+            const scale = 0.6 + t * 1.5;
+            const shake = (1 - t) * 10;
+            const cx = canvas.width / 2 + (Math.random() - 0.5) * shake;
+            const cy = canvas.height / 2 - 30 + (Math.random() - 0.5) * shake;
+            if (charImg.complete && charImg.naturalWidth > 0) {
+                const w = 260 * scale, h = 260 * scale;
+                ctx.save();
+                ctx.shadowColor = 'rgba(255,180,0,0.9)';
+                ctx.shadowBlur = 60;
+                ctx.drawImage(charImg, cx - w / 2, cy - h / 2, w, h);
+                ctx.restore();
+            }
+            ctx.save();
+            ctx.textAlign = 'center';
+            ctx.font = '900 64px "Zen Kaku Gothic New", sans-serif';
+            ctx.lineWidth = 10;
+            ctx.strokeStyle = '#140c29';
+            const msg = 'いくぞ！ 5,000km！';
+            ctx.strokeText(msg, canvas.width / 2, canvas.height - 70);
+            ctx.fillStyle = '#FFD54F';
+            ctx.fillText(msg, canvas.width / 2, canvas.height - 70);
+            ctx.restore();
+            if (elapsed < 120) {
+                ctx.fillStyle = 'rgba(255,255,255,' + (0.7 * (1 - elapsed / 120)) + ')';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+            }
+            if (elapsed >= CUTIN_DURATION) {
+                gameState = 'throwing';
+                throwStartTime = Date.now();
+                calculateDistance();
+                updateHUDStyles();
+            }
+        }
+
+
+        function drawThrowingAnimation() {
+            drawBackground();
+            const time = Date.now();
+            const progress = (time - throwStartTime) / 2500;
+            if (progress >= 1) { gameState = 'result'; showResultOverlay(); return; }
+
+            const startX = 130, startY = canvas.height - 190;
+            const endX = canvas.width - 90, endY = canvas.height - 190;
+            const heightAmp = 260 + angle * 1.6;
+            const posAt = (pr) => ({
+                x: startX + (endX - startX) * pr,
+                y: startY + (endY - startY) * pr - Math.sin(pr * Math.PI) * heightAmp
+            });
+            const cur = posAt(progress);
+
+            // 軌跡の点線アーク（全行程）
+            ctx.save();
+            ctx.strokeStyle = 'rgba(255,255,255,0.45)';
+            ctx.lineWidth = 3;
+            ctx.setLineDash([4, 12]);
+            ctx.beginPath();
+            for (let i = 0; i <= 60; i++) {
+                const pt = posAt(i / 60);
+                if (i === 0) ctx.moveTo(pt.x, pt.y); else ctx.lineTo(pt.x, pt.y);
+            }
+            ctx.stroke();
+            ctx.setLineDash([]);
+            // 通ってきた軌跡は金色の実線
+            ctx.strokeStyle = 'rgba(255,213,79,0.95)';
+            ctx.lineWidth = 5;
+            ctx.lineCap = 'round';
+            ctx.beginPath();
+            const steps = Math.max(2, Math.floor(progress * 60));
+            for (let i = 0; i <= steps; i++) {
+                const pt = posAt(i / 60);
+                if (i === 0) ctx.moveTo(pt.x, pt.y); else ctx.lineTo(pt.x, pt.y);
+            }
+            ctx.stroke();
+            ctx.restore();
+
+            // 風切り線
+            ctx.save();
+            ctx.strokeStyle = 'rgba(255,255,255,0.5)';
+            ctx.lineWidth = 2;
+            for (let i = 0; i < 10; i++) {
+                const wy = (i * 67 + (time / 3) % 67) % canvas.height;
+                const wx = ((i * 173 - time / 2) % (canvas.width + 200) + canvas.width + 200) % (canvas.width + 200) - 100;
+                ctx.beginPath();
+                ctx.moveTo(wx, wy);
+                ctx.lineTo(wx + 70, wy);
+                ctx.stroke();
+            }
+            ctx.restore();
+
+            // ナウル君（回転＋発光）
+            ctx.save();
+            ctx.translate(cur.x, cur.y);
+            ctx.rotate(progress * (6 + spin / 8) * Math.PI);
+            ctx.shadowColor = 'rgba(255,200,0,0.95)';
+            ctx.shadowBlur = 35;
+            if (charImg.complete && charImg.naturalWidth > 0) {
+                ctx.beginPath();
+                ctx.arc(0, 0, 34, 0, Math.PI * 2);
+                ctx.clip();
+                ctx.drawImage(charImg, -56, -46, 112, 112);
+            } else {
+                ctx.fillStyle = '#FFD700';
+                ctx.beginPath();
+                ctx.arc(0, 0, 34, 0, Math.PI * 2);
+                ctx.fill();
+            }
+            ctx.restore();
+
+            // 距離カウンター
+            const shown = Math.floor(distance * Math.min(progress * 1.15, 1));
+            ctx.save();
+            ctx.textAlign = 'center';
+            ctx.font = '900 52px "Outfit", sans-serif';
+            ctx.lineWidth = 8;
+            ctx.strokeStyle = '#140c29';
+            const label = shown.toLocaleString() + ' km';
+            ctx.strokeText(label, canvas.width / 2, 92);
+            ctx.fillStyle = '#FFE082';
+            ctx.fillText(label, canvas.width / 2, 92);
+            ctx.font = '700 17px "Zen Kaku Gothic New", sans-serif';
+            ctx.lineWidth = 5;
+            ctx.strokeText('目標 5,000km（大阪・関西万博）', canvas.width / 2, 122);
+            ctx.fillStyle = '#ffffff';
+            ctx.fillText('目標 5,000km（大阪・関西万博）', canvas.width / 2, 122);
+            ctx.restore();
+        }
+
+        let throwStartTime = 0;
+
+        function calculateDistance() {
+            // Factor 1: Center hit accuracy (0-100)
+            // Factor 2: Random wind
+            const baseScore = (power + angle + spin) / 3;
+            // Introduce randomness
+            const luck = 0.8 + Math.random() * 0.4; // 0.8 to 1.2
+
+            // Special perfect bonus
+            let bonus = 1;
+            if (power > 90 && angle > 90 && spin > 90) bonus = 1.2;
+
+            distance = Math.floor(baseScore * 50 * luck * bonus);
+
+            // Cap at 5500km for realism-ish
+            if (distance > 5500) distance = 5500;
+        }
+
+        function showResultOverlay() {
+            const screen = document.getElementById('resultScreen');
+            const scoreEl = document.getElementById('resultScore');
+            const msgEl = document.getElementById('resultMsg');
+            const titleEl = document.getElementById('resultTitle');
+
+            screen.classList.remove('hidden');
+            const countStart = Date.now();
+            const countTick = () => {
+                const cp = Math.min((Date.now() - countStart) / 900, 1);
+                scoreEl.textContent = Math.floor(distance * (1 - Math.pow(1 - cp, 3))).toLocaleString() + ' km';
+                if (cp < 1) requestAnimationFrame(countTick);
+            };
+            countTick();
+
+            if (distance >= 5000) {
+                titleEl.textContent = "ついた";
+                titleEl.style.color = "#4CAF50";
+                msgEl.textContent = "大阪・関西万博に到着！大屋根リングが見える！";
+            } else if (distance >= 1000) {
+                titleEl.textContent = "ある程度飛んだ";
+                titleEl.style.color = "#2196F3";
+                msgEl.textContent = "ナウルからは出たけど...まだ遠い！";
+            } else {
+                titleEl.textContent = "だめだめ";
+                titleEl.style.color = "#F44336";
+                msgEl.textContent = "アニバレ湾に落ちちゃった...";
+            }
+
+            document.getElementById('gameHUD').classList.add('hidden');
+        }
+
+
+        function updateGameLogic() {
+            if (gameState !== 'timing') return;
+            if (showFeedback) return; // Pause during feedback
+
+            barPosition += barSpeed * barDirection;
+
+            if (currentRound === 2) {
+                // Spin Round: Loop 0 -> 1 continuously
+                if (barPosition >= 1) barPosition = 0;
+            } else {
+                // Power & Angle: Bounce 0 -> 1 -> 0
+                if (barPosition >= 1) {
+                    barPosition = 1;
+                    barDirection = -1;
+                } else if (barPosition <= 0) {
+                    barPosition = 0;
+                    barDirection = 1;
+                }
+            }
+        }
+
+        function handleClick() {
+            if (gameState === 'title') {
+                startGame();
+                return;
+            }
+
+            if (gameState === 'timing') {
+                if (showFeedback) return; // Ignore clicks during feedback
+
+                let score = 0;
+
+                // Calculate Score based on Round
+                if (currentRound === 0) {
+                    // Power: Center (0.5) is best
+                    const diff = Math.abs(barPosition - 0.5);
+                    score = Math.max(0, Math.round((1 - (diff * 2)) * 100)); // 0-100
+                } else if (currentRound === 1) {
+                    // Angle: center (0.5) is vertical (90 deg)
+                    const diff = Math.abs(barPosition - 0.5);
+                    score = Math.max(0, Math.round((1 - (diff * 2)) * 100)); // 0-100
+                } else if (currentRound === 2) {
+                    // Spin: Top (0.0 or 1.0)
+                    let diff = barPosition;
+                    if (diff > 0.5) diff = 1.0 - diff; // wrap around
+                    score = Math.max(0, Math.round((1 - (diff * 2)) * 100));
+                }
+
+                if (score >= 98) score = 100; // Only fix if ALMOST perfect
+
+                // Store Score
+                if (currentRound === 0) {
+                    power = score;
+                    document.getElementById('hudPower').textContent = power + '%';
+                } else if (currentRound === 1) {
+                    angle = score;
+                    document.getElementById('hudAngle').textContent = angle + '%';
+                } else if (currentRound === 2) {
+                    spin = score;
+                    document.getElementById('hudSpin').textContent = spin + '%';
+                }
+
+                // Trigger non-blocking hit particles & gauge flash
+                spawnHitParticles(score, currentRound);
+
+                // Show Feedback
+                const fb = getFeedback(score);
+                feedbackText = fb.text;
+                feedbackColor = fb.color;
+                feedbackScale = 1.5;
+                showFeedback = true;
+
+                // Proceed after delay
+                setTimeout(() => {
+                    showFeedback = false;
+                    cursorTrail = [];
+                    currentRound++;
+                    barPosition = 0;
+                    barDirection = 1;
+
+                    if (currentRound >= 3) {
+                        gameState = 'cutin'; // CHANGED: Go to Cut-in
+                        cutinStartTime = Date.now();
+                    }
+                    updateHUDStyles();
+                }, 800);
+            }
+        }
+
+        function drawTitleBackground() {
+            if (titleBgImg.complete && titleBgImg.naturalWidth !== 0) {
+                // Cover
+                const scale = Math.max(canvas.width / titleBgImg.width, canvas.height / titleBgImg.height);
+                const w = titleBgImg.width * scale;
+                const h = titleBgImg.height * scale;
+                const x = (canvas.width - w) / 2;
+                const y = (canvas.height - h) / 2;
+                ctx.drawImage(titleBgImg, x, y, w, h);
+            } else {
+                drawBackground(); // Fallback
+            }
+        }
+
+        function drawGrandRing() {
+            ctx.save();
+            // Sky
+            const grad = ctx.createLinearGradient(0, 0, 0, canvas.height);
+            grad.addColorStop(0, '#87CEEB');
+            grad.addColorStop(1, '#fff');
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            // Ground
+            ctx.fillStyle = '#e0c090'; // Sandy/Woody ground
+            ctx.fillRect(0, canvas.height - 100, canvas.width, 100);
+
+            // The Grand Ring (Wooden Lattice Structure)
+            const ringColor = '#8B5A2B';
+            const ringLight = '#A07040';
+
+            ctx.translate(canvas.width / 2, canvas.height - 150);
+
+            ctx.lineWidth = 10;
+            ctx.strokeStyle = ringColor;
+
+            for (let i = 0; i < 5; i++) {
+                ctx.beginPath();
+                ctx.arc(0, 200 + i * 20, 600 - i * 30, Math.PI, 2 * Math.PI);
+                ctx.stroke();
+            }
+
+            // Cross beams
+            ctx.lineWidth = 4;
+            ctx.strokeStyle = ringLight;
+            for (let a = Math.PI; a <= 2 * Math.PI; a += 0.1) {
+                const r1 = 600;
+                const r2 = 480;
+                const x1 = Math.cos(a) * r1;
+                const y1 = Math.sin(a) * r1 + 200;
+                const x2 = Math.cos(a) * r2;
+                const y2 = Math.sin(a) * r2 + 200 + 80;
+
+                ctx.beginPath();
+                ctx.moveTo(x1, y1);
+                ctx.lineTo(x2, y2);
+                ctx.stroke();
+            }
+
+            // Confetti
+            const time = Date.now();
+            if (gameState === 'result') {
+                for (let i = 0; i < 30; i++) {
+                    const cx = (Math.sin(time * 0.001 + i) * 300);
+                    const cy = ((time * 0.1 + i * 50) % 600) - 400;
+                    ctx.fillStyle = `hsl(${i * 20}, 100%, 50%)`;
+                    ctx.fillRect(cx, cy, 8, 8);
+                }
+            }
+
+            ctx.restore();
+
+            // Nauru-kun Triumphant
+            if (charImg.complete) {
+                ctx.drawImage(charImg, canvas.width / 2 - 50, canvas.height - 180, 100, 100);
+            }
+        }
+
+        function drawResultBackground() {
+            if (distance >= 5000) {
+                // Success - Grand Ring
+                drawGrandRing();
+            } else if (distance >= 1000) {
+                // Mid - Airport or Flying
+                if (bgMidImg.complete) {
+                    ctx.drawImage(bgMidImg, 0, 0, canvas.width, canvas.height);
+                    // Nauru-kun flying tired
+                    const y = canvas.height / 2 + Math.sin(Date.now() / 300) * 20;
+                    ctx.save();
+                    ctx.translate(canvas.width / 2, y);
+                    ctx.rotate(0.2);
+                    if (charImg.complete) ctx.drawImage(charImg, -50, -50, 100, 100);
+                    ctx.restore();
+                } else {
+                    drawBackground();
+                }
+            } else {
+                // Bad - Splash/Sea
+                if (bgBadImg.complete) {
+                    ctx.drawImage(bgBadImg, 0, 0, canvas.width, canvas.height);
+                    // Nauru-kun floating
+                    const rot = Math.sin(Date.now() / 1000) * 0.5;
+                    ctx.save();
+                    ctx.translate(canvas.width / 2, canvas.height - 100);
+                    ctx.rotate(rot + Math.PI);
+                    if (charImg.complete) ctx.drawImage(charImg, -50, -50, 100, 100);
+                    ctx.restore();
+                } else {
+                    ctx.fillStyle = '#006994';
+                    ctx.fillRect(0, 0, canvas.width, canvas.height);
+                }
+            }
+        }
+
+        function gameLoop() {
+            const time = Date.now() / 1000;
+
+            if (gameState === 'title') {
+                drawTitleBackground();
+            }
+            else if (gameState === 'timing') {
+                drawBackground();
+                updateGameLogic();
+                drawLaunchCharacter(time);
+
+                if (currentRound === 0) drawPowerBar();
+                else if (currentRound === 1) drawAngleGauge();
+                else if (currentRound === 2) drawSpinWheel();
+
+                updateAndDrawParticles();
+                drawFeedbackOverlay();
+
+            } else if (gameState === 'cutin') {
+                drawCutinAnimation();
+            } else if (gameState === 'throwing') {
+                drawThrowingAnimation();
+            } else if (gameState === 'result') {
+                drawResultBackground();
+            }
+
+            requestAnimationFrame(gameLoop);
+        }
+
+        function startGame() {
+            gameState = 'timing';
+            currentRound = 0;
+            barPosition = 0;
+            barSpeed = 0.015; // Slow speed
+            power = 0;
+            angle = 0;
+            spin = 0;
+            distance = 0;
+            cursorTrail = [];
+            hitParticles = [];
+            gaugeFlashAlpha = 0;
+
+            document.getElementById('titleScreen').classList.add('hidden');
+            document.getElementById('resultScreen').classList.add('hidden');
+            document.getElementById('gameHUD').classList.remove('hidden');
+
+            document.getElementById('hudPower').textContent = '-';
+            document.getElementById('hudAngle').textContent = '-';
+            document.getElementById('hudSpin').textContent = '-';
+            updateHUDStyles();
+        }
+
+        function resetGame() {
+            startGame();
+        }
+
+        // Event listeners
+        canvas.addEventListener('mousedown', handleClick);
+        canvas.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            handleClick();
+        });
+
+        // Initial render for title background visual
+        drawBackground();
+        gameLoop();
+    </script>
+</body>
+
+</html>
